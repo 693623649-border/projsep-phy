@@ -1,0 +1,140 @@
+{
+  "audit_type": "REAL_MIT_RFCHALLENGE_ISOLATED_TESTFRAME_CPU_AUDIT_N40960",
+  "manifest_zero_overlap_verified": true,
+  "slice_length_samples": 40960,
+  "frames_per_family": 8,
+  "families": {
+    "CommSignal2": {
+      "audited_test_frames": 8,
+      "slice_len": 40960,
+      "crop_mean_power_min_max": [
+        1.061322,
+        1.062718
+      ],
+      "qpsk_rrc_null_norm_ratio_mean": 0.9527,
+      "qpsk_rrc_null_energy_fraction_mean": 0.9076,
+      "qpsk_rrc_null_norm_ratio_min_max": [
+        0.9484,
+        0.9583
+      ],
+      "ofdm_qpsk_null_norm_ratio_mean": 0.4548,
+      "ofdm_qpsk_null_energy_fraction_mean": 0.2068,
+      "ofdm_qpsk_null_norm_ratio_min_max": [
+        0.4523,
+        0.4569
+      ],
+      "unfolding_mixture_conservation_linf": 1.1920928955078125e-07,
+      "raw_matched_filter_ber_qpsk_rrc": {
+        "-6dB": 0.05959,
+        "0dB": 0.0,
+        "+6dB": 0.0,
+        "+inf": 0.0
+      },
+      "raw_matched_filter_ber_ofdm_qpsk": {
+        "-6dB": 0.20425,
+        "0dB": 0.11422,
+        "+6dB": 0.03655,
+        "+inf": 0.0
+      }
+    },
+    "CommSignal3": {
+      "audited_test_frames": 8,
+      "slice_len": 40960,
+      "crop_mean_power_min_max": [
+        1.032215,
+        1.063761
+      ],
+      "qpsk_rrc_null_norm_ratio_mean": 0.9172,
+      "qpsk_rrc_null_energy_fraction_mean": 0.8412,
+      "qpsk_rrc_null_norm_ratio_min_max": [
+        0.9139,
+        0.9198
+      ],
+      "ofdm_qpsk_null_norm_ratio_mean": 0.4895,
+      "ofdm_qpsk_null_energy_fraction_mean": 0.2396,
+      "ofdm_qpsk_null_norm_ratio_min_max": [
+        0.4859,
+        0.4955
+      ],
+      "unfolding_mixture_conservation_linf": 1.1920928955078125e-07,
+      "raw_matched_filter_ber_qpsk_rrc": {
+        "-6dB": 0.10396,
+        "0dB": 0.00569,
+        "+6dB": 0.0,
+        "+inf": 0.0
+      },
+      "raw_matched_filter_ber_ofdm_qpsk": {
+        "-6dB": 0.21928,
+        "0dB": 0.10608,
+        "+6dB": 0.03259,
+        "+inf": 0.0
+      }
+    },
+    "CommSignal5G1": {
+      "audited_test_frames": 8,
+      "slice_len": 40960,
+      "crop_mean_power_min_max": [
+        0.591294,
+        2.200736
+      ],
+      "qpsk_rrc_null_norm_ratio_mean": 0.5447,
+      "qpsk_rrc_null_energy_fraction_mean": 0.3059,
+      "qpsk_rrc_null_norm_ratio_min_max": [
+        0.4663,
+        0.7628
+      ],
+      "ofdm_qpsk_null_norm_ratio_mean": 0.5994,
+      "ofdm_qpsk_null_energy_fraction_mean": 0.36,
+      "ofdm_qpsk_null_norm_ratio_min_max": [
+        0.5388,
+        0.6432
+      ],
+      "unfolding_mixture_conservation_linf": 1.1920928955078125e-07,
+      "raw_matched_filter_ber_qpsk_rrc": {
+        "-6dB": 0.25073,
+        "0dB": 0.10967,
+        "+6dB": 0.01138,
+        "+inf": 0.0
+      },
+      "raw_matched_filter_ber_ofdm_qpsk": {
+        "-6dB": 0.05735,
+        "0dB": 0.03363,
+        "+6dB": 0.0188,
+        "+inf": 0.0
+      }
+    },
+    "EMISignal1": {
+      "audited_test_frames": 8,
+      "slice_len": 40960,
+      "crop_mean_power_min_max": [
+        0.537389,
+        1.784799
+      ],
+      "qpsk_rrc_null_norm_ratio_mean": 0.2713,
+      "qpsk_rrc_null_energy_fraction_mean": 0.1565,
+      "qpsk_rrc_null_norm_ratio_min_max": [
+        0.0231,
+        0.8197
+      ],
+      "ofdm_qpsk_null_norm_ratio_mean": 0.7134,
+      "ofdm_qpsk_null_energy_fraction_mean": 0.5385,
+      "ofdm_qpsk_null_norm_ratio_min_max": [
+        0.4548,
+        0.9457
+      ],
+      "unfolding_mixture_conservation_linf": 1.1920928955078125e-07,
+      "raw_matched_filter_ber_qpsk_rrc": {
+        "-6dB": 0.3166,
+        "0dB": 0.199,
+        "+6dB": 0.00225,
+        "+inf": 0.0
+      },
+      "raw_matched_filter_ber_ofdm_qpsk": {
+        "-6dB": 0.03718,
+        "0dB": 0.01563,
+        "+6dB": 0.0067,
+        "+inf": 0.0
+      }
+    }
+  }
+}

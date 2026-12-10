@@ -1,0 +1,20 @@
+{
+  "dataset_scope": "CPU_SMOKE_LOCAL_MANIFEST_ONLY_NO_RAW_RF_ARCHIVES_STORED_ON_MAC",
+  "note": "MIT RFChallenge dataset.zip (1.482 GB) and 3GPP RFSS (1.419 GB / 110 GB) exceed the 50 MiB Mac local download guard and remain strictly in cloud GCS/Drive. Local cpu_pilot_smoke verifies official QPSK_RRC & OFDM_QPSK N=40,960 operators, 0.00% param parity, soft-LLR BCE backprop, and payload-only gating without downloading raw RF archives.",
+  "official_rfchallenge_commit": "ab1d51b8846ea5e7969d466cd84d51136691a432",
+  "planned_recording_split_rule": {
+    "id_split": "Strictly disjoint recording indices (train 60% / val 20% / test 20% per family, zero shared recording index or overlapping crop interval across splits)",
+    "loio_4fold": [
+      "CommSignal2",
+      "CommSignal3",
+      "CommSignal5G1",
+      "EMISignal1"
+    ],
+    "soi_generator_seeds": {
+      "train": 10001,
+      "val": 20001,
+      "test_id": 30001,
+      "test_loio": 40001
+    }
+  }
+}

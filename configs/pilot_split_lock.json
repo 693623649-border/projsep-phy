@@ -1,0 +1,108 @@
+{
+  "paper": "论文6 · ProjSep-PHY v1.2 (Gate 2 Blocker-Closed Specification)",
+  "status": "CPU_PRE_PILOT_VERIFIED_AWAITING_GATE2_REREVIEW",
+  "updated_at": "2026-12-05T11:00:00+08:00",
+  "wandb_project": "paper6-projsep-phy",
+  "wandb_entity": "693623649-",
+  "random_seeds_pilot": [42, 43, 44],
+  "random_seeds_full": [42, 43, 44, 45, 46],
+  "official_waveform_contracts": {
+    "source_repo": "https://github.com/RFChallenge/icassp2024rfchallenge",
+    "source_commit": "ab1d51b8846ea5e7969d466cd84d51136691a432",
+    "frame_length_N": 40960,
+    "QPSK_RRC": {
+      "sps": 16,
+      "beta": 0.5,
+      "span_syms": 8,
+      "half_symbol_offset": 8,
+      "n_symbols_at_N40960": 2560,
+      "n_bits_at_N40960": 5120,
+      "operator_complexity": "Matrix-free O(N log N) FFT polyphase projector (< 1 MB RAM vs 25 GiB dense)",
+      "terminal_projection_relation": "||M Pi - M|| < 1e-14 (terminal projection IS vacuous on linear RRC matched filter)",
+      "sync_scope_boundary": "Zero-leakage Pi_perp s = 0 holds strictly under symbol-timing & carrier-frequency alignment (aligned 4.56e-16; +1 sample timing 9.73%; 0.10 cyc/sym CFO 21.00%)."
+    },
+    "OFDM_QPSK": {
+      "nfft": 64,
+      "cp_len": 16,
+      "ofdm_sym_len": 80,
+      "guard_carriers": [4, 3],
+      "dc_null": true,
+      "active_subcarriers": 56,
+      "n_ofdm_syms_at_N40960": 512,
+      "n_symbols_at_N40960": 28672,
+      "n_bits_at_N40960": 57344,
+      "operator_complexity": "Matrix-free O(N) 80x56 blockwise projector (< 150 KB RAM)",
+      "terminal_projection_relation": "Official CP-strip FFT receiver M_rx satisfies ||M_rx Pi - M_rx||_2 = 1/sqrt(2) = 0.70710678 (terminal projection IS NON-VACUOUS, coupling CP-only noise into tail); Moore-Penrose M^+ satisfies ||M^+ Pi - M^+||_2 < 1e-14."
+    },
+    "bit_and_llr_contract": {
+      "demapping": "bit0 = (Re(z) < 0), bit1 = (Im(z) < 0)",
+      "bce_with_logits_sign": "qpsk_bit1_logits(z, N0) = -(4 * amp / N0) * z (verified 0/8 noiseless errors, BCE=0.01815)"
+    }
+  },
+  "primary_ber_benchmark": {
+    "name": "MIT RFChallenge (ICASSP 2024 Single-Channel)",
+    "archives_verified_range_206_zip": {
+      "dataset.zip": 1482153084,
+      "TestSet1Mixture.zip": 2658256018,
+      "TestSet2Mixture.zip": 2658351191,
+      "reference_models.zip": 1139178515
+    },
+    "mac_storage_policy": "dataset.zip (1,482,153,084 bytes, sha256=5df297f57ef1eff2b5d76173932e8136087b43ab1875425c298b7975922e7ce3) staged strictly on mem-pc & gs://papers-primary-paper0528kazusa/datasets/rfchallenge/; never pulled to local Mac.",
+    "frozen_recording_split_manifest": "configs/rfchallenge_recording_split_manifest.json",
+    "gcs_manifest_uri": "gs://papers-primary-paper0528kazusa/datasets/rfchallenge/rfchallenge_recording_split_manifest.json",
+    "real_isolated_frame_audit": "results/real_rfchallenge_frame_audit.json",
+    "interference_families": ["CommSignal2", "CommSignal3", "CommSignal5G1", "EMISignal1"],
+    "sir_grid_db": [-30, -24, -18, -12, -6, 0, 3, 6, 9, 12, 15, "inf_clean"],
+    "recording_and_seed_isolation": {
+      "id_recording_rule": "interferenceset_frame recordings (CommSignal2=100, CommSignal3=139, CommSignal5G1=149, EMISignal1=530) split 75% train / 25% val by disjoint row index (seed 20261205); independent MIT competition testset1_frame (50 disjoint recordings per family) held strictly as test split. Zero cross-split duplicate waveforms verified via exact row SHA-256 (cross_split_duplicate_recordings_total=0).",
+      "real_null_witness_fractions_N40960": {
+        "CommSignal2": {"rrc_null_mean": 0.9527, "ofdm_null_mean": 0.4548},
+        "CommSignal3": {"rrc_null_mean": 0.9172, "ofdm_null_mean": 0.4895},
+        "CommSignal5G1": {"rrc_null_mean": 0.5447, "ofdm_null_mean": 0.5994},
+        "EMISignal1": {"rrc_null_mean": 0.2713, "ofdm_null_mean": 0.7134}
+      },
+      "loio_isolation": "4-fold Leave-One-Interferer-Out withholding 1 complete interference family from both training AND validation (reported per family individually; never inflating N_families via re-cropping)",
+      "soi_generator_seeds": {"train": 10001, "val": 20001, "test_id": 30001, "test_loio": 40001},
+      "payload_only_scoring": "ALL BER & Harm-Rate metrics are computed strictly on held-out payload symbols (`make_payload_mask`), excluding known pilots; pilot overhead (rho_p, 1 - rho_p) is reported in every table."
+    },
+    "license_disclosure": "Official code is MIT where marked; recorded RF archives carry no explicit MIT redistribution grant — never redistribute raw waveforms."
+  },
+  "external_waveform_benchmark": {
+    "name": "3GPP RFSS (Corrected Release)",
+    "paper_canonical": "arXiv:2508.12106v2",
+    "hf_repo": "Chrishao/rfss",
+    "hf_revision": "02d1700f89cdd493bbcbf0ef97af505459510980",
+    "role": "External hardware-impaired (3GPP TDL + CFO + IQ imbalance + Rapp PA) waveform PI-SI-SINR validation ONLY (no raw bits in HDF5; CC BY-NC 4.0 / PolyForm Noncommercial 1.0.0)."
+  },
+  "shared_separator_gating_policies": [
+    "Policy-1: Raw Bypass (gamma = 0)",
+    "Policy-2: Full Cancellation (gamma = 1)",
+    "Policy-3: Validation-Fixed Scalar Weight (gamma = gamma_val)",
+    "Policy-4: Hard EVM Binary Switch (gamma in {0, 1}, Pärlin WCL'26 style)",
+    "Policy-5a: Continuous Blind EVM Shrinkage (unguarded min_rel_gain=0.0, rho_p=0%, SE=1.00)",
+    "Policy-5a-G: Margin-Guarded Continuous Blind EVM Shrinkage (min_rel_gain tuned on val, e.g. 0.15, snapping clean frames to gamma=0, rho_p=0%, SE=1.00)",
+    "Policy-5b: Continuous Pilot-Anchored Shrinkage (unguarded & guarded, rho_p in {5%, 6.25%, 10%}, SE = 1 - rho_p, eps=1e-30)"
+  ],
+  "architecture_ablation_arms": [
+    "Arch-A: PlainResidualSeparator(input_mode='matched_6ch') feeding [r, r, i_est] — EXACT 0.00% parameter & conv-FLOPs parity with Arch-C",
+    "Arch-B: Arch-A + Terminal Pi projection (tied-weight control testing MP=M vacuity on RRC vs 0.7071 non-vacuity on CP-strip OFDM)",
+    "Arch-C: ProjSepUnfoldingNet feeding [Pi r, Pi_perp r, i_est] with matrix-free in-layer (Pi, Pi_perp) + exact mixture consistency + fixed-sign QPSK BCEWithLogitsLoss",
+    "Arch-D: FlowSep-RF 1-step Rectified Flow (2610.20269) & UJM Complex-UNet (2602.04650)"
+  ],
+  "machine_readable_acceptance_rules": {
+    "cpu_scalability_and_algebra_gate": {
+      "status": "PASSED_ON_CPU",
+      "rrc_n40960_loopback_ber": 0.0,
+      "ofdm_n40960_loopback_ber": 0.0,
+      "soft_llr_bce_errors": 0,
+      "param_delta_archC_vs_archA_pct": 0.0,
+      "n40960_peak_python_mib": 0.004,
+      "n40960_cpu_fwd_ms": {"rrc": 16.5, "ofdm": 11.15}
+    },
+    "pilot_gpu_decision_rules": {
+      "superiority_rule_ber": "Across the 4 LOIO unseen families on [-30, +15] dB, Policy-5a-G / Policy-5b achieves strictly lower mean held-out payload BER than Policy-2 (Full Cancel) and Policy-4 (Hard Switch) on >= 3/4 families without regressing > 0.002 BER on the 4th.",
+      "harm_rate_cap_rule": "Strictly lower Harm Rate Pr[BER_payload(policy) > BER_payload(raw)] than Policy-2 across every SIR stratum; clean-channel (SIR=+inf) Harm Rate <= 0.01 (100% clean ties when raw BER == 0); at positive SIR [+6, +15] dB report explicit BER-vs-Harm-Rate Pareto frontier against Policy-4 without claiming 0% blind Harm Rate.",
+      "architecture_rule": "At exact 0.00% parameter parity (Arch-C vs Arch-A) and matched training budget, Arch-C improves held-out payload BER over Arch-A and tied-weight post-hoc Arch-B separately on QPSK_RRC and OFDM_QPSK."
+    }
+  }
+}

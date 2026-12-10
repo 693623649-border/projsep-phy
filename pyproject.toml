@@ -1,0 +1,29 @@
+[project]
+name = "paper6-projsep-phy"
+version = "0.1.0"
+description = "Paper 6 (Communications x AI): ProjSep-PHY v1.1 - In-Layer Pulse-Subspace Deep Unfolding and Calibrated EVM/Pilot Shrinkage for Co-Channel RF Interference Separation"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.4",
+    "h5py>=3.11",
+    "wandb>=0.18",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "matplotlib>=3.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

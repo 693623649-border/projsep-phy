@@ -1,0 +1,68 @@
+{
+  "paper": "论文6 · ProjSep-PHY v1.4",
+  "frozen_at": "2026-12-07T00:46:00+08:00",
+  "runner_version": "v1.4",
+  "status": "FROZEN_MULTI_SEED_EXPANSION_42_TO_46",
+  "wandb_project": "paper6-projsep-phy",
+  "wandb_entity": "693623649-",
+  "gcs_out_root": "gs://papers-primary-paper0528kazusa/papers/paper6-projsep-phy/outputs_v14",
+  "backbone": {
+    "n_stages": 8,
+    "hidden_ch": 64,
+    "param_count_archA": 115728,
+    "param_count_archC": 115728,
+    "param_delta_pct": 0.0
+  },
+  "training": {
+    "steps": 2000,
+    "batch_size": 8,
+    "lr": 0.002,
+    "scheduler": "CosineAnnealingLR",
+    "loss": "l_sym_log + 0.20*l_llr + 0.05*l_wave_log",
+    "val_selection_metric": "v_sym_log + 0.20*v_llr_mean",
+    "paired_training_batches_identical": true
+  },
+  "evaluation": {
+    "eval_frames_per_sir": 24,
+    "sir_grid_db": [-30, -24, -18, -12, -6, 0, 3, 6, 9, 12, 15, "inf_clean"],
+    "seeds": [42, 43, 44, 45, 46],
+    "waveforms": ["OFDM_QPSK", "QPSK_RRC"],
+    "heldout_families": ["none_id", "CommSignal2", "CommSignal3", "CommSignal5G1", "EMISignal1"],
+    "total_splits": 10,
+    "cluster_ci": "paired_recording_cluster_bootstrap_95ci",
+    "split_lock_file": "configs/pilot_split_lock.json",
+    "recording_manifest_file": "configs/rfchallenge_recording_split_manifest.json"
+  },
+  "co_primary_reporting_policies": [
+    {
+      "policy_key": "blind_evm_efloor_val_locked",
+      "rho_p": 0.0,
+      "spectral_efficiency": 1.0,
+      "role": "Primary zero-overhead operating regime",
+      "calibration_contract": "Locked strictly on split='val' train_families subject to val_clean_harm <= 0.01 (zero split='test' or heldout-family leakage)"
+    },
+    {
+      "policy_key": "pilot_dual_val_locked",
+      "rho_p": 0.0625,
+      "spectral_efficiency": 0.9375,
+      "role": "Primary OOD-safe phase-anchored operating regime resolving Lemma 1 phase ambiguity",
+      "calibration_contract": "Locked strictly on split='val' train_families subject to val_clean_harm <= 0.01 (zero split='test' or heldout-family leakage)"
+    }
+  ],
+  "archB_role": "tied-weight post-hoc terminal projection ablation (archB_plain_terminal_proj_tied)",
+  "scope_contract": {
+    "ofdm_qpsk": "Net payload BER reduction below both Raw and parameter-matched Arch-A across all ID and 4 LOIO unseen interference families (non-vacuous ||M_rx Pi - M_rx||_2 = 1/sqrt(2)).",
+    "qpsk_rrc_id": "Net payload BER reduction below Raw and Arch-A under both blind_evm_efloor_val_locked and pilot_dual_val_locked.",
+    "qpsk_rrc_loio_ood": "Because 16x-oversampled M_RRC already rejects 100% of out-of-band Pi_perp interference (Theorem 1 Part 1: M_RRC Pi_RRC = M_RRC), unseen narrowband interference inside R(Pi) admits no prior-free net BER gain below linear matched filter Raw; on RRC LOIO splits, neural separation + pilot_dual_val_locked eliminates catastrophic Full-Cancel / Hard-Switch harm (-0.0063 to -0.0269 BER) while bounding regret <= +0.002 vs Raw and strictly outperforming Arch-A in point estimate across all splits."
+  },
+  "seed42_anchor": {
+    "verdict": "PASS",
+    "expansion_authorization": "APPROVE_SEEDS_43_TO_46_FULL_10SPLIT_EXPANSION",
+    "review_receipt": "memory/paper6-stage3-v14-seed42-review.json",
+    "review_receipt_sha256": "20f52141ba1f7e5d6fb1fff5ac3defb9b1ed16c90d43472a9ff3f42a1f9bb950"
+  },
+  "stage3_stage4_followups": [
+    "Report post-matched-filter symbol-domain EVM / effective SINR (dB) alongside full-waveform SI-SDR in Stage 4 tables (v1.4 allocates 95% training weight to M_rx(s_hat) / LLR).",
+    "Complete external hardware-impaired 3GPP RFSS (arXiv:2508.12106v2, PI-SI-SINR) benchmark prior to final Stage 3/4 manuscript freeze."
+  ]
+}

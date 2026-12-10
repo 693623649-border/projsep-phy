@@ -1,0 +1,317 @@
+{
+  "audit_type": "CPU_ALGEBRAIC_SCALABILITY_AND_SYNTHETIC_CONTROL_AUDIT_NOT_REAL_RF_RECORDINGS",
+  "official_physics_and_scalability": {
+    "official_qpsk_rrc_N40960": {
+      "n_samples": 40960,
+      "n_symbols": 2560,
+      "sps": 16,
+      "beta": 0.5,
+      "span_syms": 8,
+      "offset": 8,
+      "official_linear_loopback_ber": 0.0,
+      "fft_operator_loopback_ber": 0.0,
+      "linear_vs_fft_interior_linf": 1.6504651808933464e-15,
+      "mp_minus_m_linf": 4.780414469098866e-16,
+      "mismatch_leakage_boundaries": {
+        "aligned_leakage": 4.56484226017365e-16,
+        "timing_plus_1_sample_leakage": 0.09731315546399774,
+        "cfo_0p10_cyc_per_sym_leakage": 0.21000535669309667
+      }
+    },
+    "official_ofdm_qpsk_N40960": {
+      "n_samples": 40960,
+      "n_ofdm_syms": 512,
+      "nfft": 64,
+      "cp_len": 16,
+      "active_subcarriers": 56,
+      "n_symbols": 28672,
+      "official_cp_strip_loopback_ber": 0.0,
+      "mrx_h_minus_i_linf": 4.94869688636381e-15,
+      "mrx_pi_minus_mrx_spectral_norm": 0.7071067811865477,
+      "mpinv_pi_minus_mpinv_spectral_norm": 1.2019959511428655e-15,
+      "cp_only_witness_before_norm": 0.0,
+      "cp_only_witness_after_terminal_proj_norm": 0.49418018630352956
+    },
+    "soft_llr_bit_convention": {
+      "clean_bits": 8,
+      "bce_with_logits_bit_errors": 0,
+      "noiseless_bce_loss_at_N0_0p5": 0.01815
+    },
+    "n40960_scalability_and_param_parity": {
+      "unfolding_param_count": 7638,
+      "plain_matched_6ch_param_count": 7638,
+      "param_delta_pct": 0.0,
+      "rrc_mixture_conservation_linf": 2.384185791015625e-07,
+      "ofdm_mixture_conservation_linf": 1.1920928955078125e-07,
+      "tied_weight_plain_term_proj_mf_diff_rrc": 5.6495095429190825e-08,
+      "tied_weight_plain_term_proj_mf_diff_ofdm_cpstrip": 0.3416422181744581,
+      "unfold_rrc_null_channel_mf_sensitivity": 0.022715497313128784,
+      "rrc_n40960_cpu_forward_ms": 16.5,
+      "ofdm_n40960_cpu_forward_ms": 11.15,
+      "python_tracemalloc_peak_mib": 0.004
+    },
+    "gate1_and_gate2_witnesses": {
+      "two_symbol_raw_ber": 0.0,
+      "two_symbol_raw_blind_sq_dist": 1.81,
+      "two_symbol_fixed_dec_gamma": 0.44,
+      "two_symbol_fixed_dec_sq_dist": 1.088,
+      "two_symbol_fixed_dec_ber": 0.25,
+      "two_symbol_default_grid_gamma": 1.0,
+      "two_symbol_default_grid_sq_dist": 0.36,
+      "two_symbol_default_grid_ber": 0.25,
+      "two_symbol_pilot_sym0_gamma": 0.0,
+      "two_symbol_pilot_sym0_ber": 0.0,
+      "one_symbol_global_grid_gamma": 0.7,
+      "one_symbol_global_grid_sq_dist": 0.0,
+      "one_symbol_global_grid_ber": 0.5,
+      "small_energy_1e_14_pilot_gamma": 1.0,
+      "small_energy_1e_14_pilot_mse_after": 0.0
+    }
+  },
+  "synthetic_payload_only_gating_control": {
+    "evaluation_protocol": {
+      "scoring_scope": "HELD_OUT_PAYLOAD_SYMBOLS_ONLY",
+      "total_symbols_per_frame": 128,
+      "pilot_symbols_per_frame": 8,
+      "payload_symbols_scored_per_frame": 120,
+      "pilot_fraction_rho_p": 0.0625,
+      "pilot_spectral_efficiency_factor": 0.9375,
+      "blind_spectral_efficiency_factor": 1.0,
+      "n_frames_per_scenario": 400
+    },
+    "scenarios": {
+      "strong_interferer_accurate_sep_SIR_-6dB": {
+        "raw_bypass": {
+          "mean_payload_ber": 0.30769,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 1.0,
+          "mean_gamma": 0.0,
+          "spectral_efficiency_factor": 1.0
+        },
+        "full_cancel": {
+          "mean_payload_ber": 0.03091,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 0.0,
+          "mean_gamma": 1.0,
+          "spectral_efficiency_factor": 1.0
+        },
+        "fixed_0.50": {
+          "mean_payload_ber": 0.17066,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 0.0,
+          "mean_gamma": 0.5,
+          "spectral_efficiency_factor": 1.0
+        },
+        "blind_evm_hard_switch": {
+          "mean_payload_ber": 0.03091,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 0.0,
+          "mean_gamma": 1.0,
+          "spectral_efficiency_factor": 1.0
+        },
+        "blind_evm_continuous": {
+          "mean_payload_ber": 0.02807,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 0.0,
+          "mean_gamma": 0.943,
+          "spectral_efficiency_factor": 1.0
+        },
+        "blind_evm_guarded_m0.15": {
+          "mean_payload_ber": 0.02807,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 0.0,
+          "mean_gamma": 0.943,
+          "spectral_efficiency_factor": 1.0
+        },
+        "pilot_anchored_6.25pct": {
+          "mean_payload_ber": 0.03109,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 0.0,
+          "mean_gamma": 0.934,
+          "spectral_efficiency_factor": 0.9375
+        },
+        "pilot_anchored_guarded_m0.15": {
+          "mean_payload_ber": 0.03109,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 0.0,
+          "mean_gamma": 0.934,
+          "spectral_efficiency_factor": 0.9375
+        }
+      },
+      "ood_interferer_overcancel_SIR_0dB": {
+        "raw_bypass": {
+          "mean_payload_ber": 0.16432,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 1.0,
+          "mean_gamma": 0.0,
+          "spectral_efficiency_factor": 1.0
+        },
+        "full_cancel": {
+          "mean_payload_ber": 0.15417,
+          "payload_harm_rate": 0.38,
+          "payload_tie_rate": 0.035,
+          "mean_gamma": 1.0,
+          "spectral_efficiency_factor": 1.0
+        },
+        "fixed_0.50": {
+          "mean_payload_ber": 0.03296,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 0.0,
+          "mean_gamma": 0.5,
+          "spectral_efficiency_factor": 1.0
+        },
+        "blind_evm_hard_switch": {
+          "mean_payload_ber": 0.16153,
+          "payload_harm_rate": 0.29,
+          "payload_tie_rate": 0.3775,
+          "mean_gamma": 0.65,
+          "spectral_efficiency_factor": 1.0
+        },
+        "blind_evm_continuous": {
+          "mean_payload_ber": 0.03345,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 0.0,
+          "mean_gamma": 0.513,
+          "spectral_efficiency_factor": 1.0
+        },
+        "blind_evm_guarded_m0.15": {
+          "mean_payload_ber": 0.03345,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 0.0,
+          "mean_gamma": 0.513,
+          "spectral_efficiency_factor": 1.0
+        },
+        "pilot_anchored_6.25pct": {
+          "mean_payload_ber": 0.03777,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 0.0,
+          "mean_gamma": 0.509,
+          "spectral_efficiency_factor": 0.9375
+        },
+        "pilot_anchored_guarded_m0.15": {
+          "mean_payload_ber": 0.03786,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 0.0025,
+          "mean_gamma": 0.509,
+          "spectral_efficiency_factor": 0.9375
+        }
+      },
+      "weak_interferer_hallucination_SIR_+9dB": {
+        "raw_bypass": {
+          "mean_payload_ber": 0.00782,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 1.0,
+          "mean_gamma": 0.0,
+          "spectral_efficiency_factor": 1.0
+        },
+        "full_cancel": {
+          "mean_payload_ber": 0.05027,
+          "payload_harm_rate": 0.9975,
+          "payload_tie_rate": 0.0025,
+          "mean_gamma": 1.0,
+          "spectral_efficiency_factor": 1.0
+        },
+        "fixed_0.50": {
+          "mean_payload_ber": 0.00377,
+          "payload_harm_rate": 0.185,
+          "payload_tie_rate": 0.2475,
+          "mean_gamma": 0.5,
+          "spectral_efficiency_factor": 1.0
+        },
+        "blind_evm_hard_switch": {
+          "mean_payload_ber": 0.00782,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 1.0,
+          "mean_gamma": 0.0,
+          "spectral_efficiency_factor": 1.0
+        },
+        "blind_evm_continuous": {
+          "mean_payload_ber": 0.00189,
+          "payload_harm_rate": 0.0225,
+          "payload_tie_rate": 0.2475,
+          "mean_gamma": 0.3,
+          "spectral_efficiency_factor": 1.0
+        },
+        "blind_evm_guarded_m0.15": {
+          "mean_payload_ber": 0.00192,
+          "payload_harm_rate": 0.0225,
+          "payload_tie_rate": 0.255,
+          "mean_gamma": 0.298,
+          "spectral_efficiency_factor": 1.0
+        },
+        "pilot_anchored_6.25pct": {
+          "mean_payload_ber": 0.00278,
+          "payload_harm_rate": 0.0425,
+          "payload_tie_rate": 0.3175,
+          "mean_gamma": 0.295,
+          "spectral_efficiency_factor": 0.9375
+        },
+        "pilot_anchored_guarded_m0.15": {
+          "mean_payload_ber": 0.00367,
+          "payload_harm_rate": 0.0425,
+          "payload_tie_rate": 0.4425,
+          "mean_gamma": 0.266,
+          "spectral_efficiency_factor": 0.9375
+        }
+      },
+      "clean_channel_artifact_SIR_inf": {
+        "raw_bypass": {
+          "mean_payload_ber": 0.0,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 1.0,
+          "mean_gamma": 0.0,
+          "spectral_efficiency_factor": 1.0
+        },
+        "full_cancel": {
+          "mean_payload_ber": 0.02085,
+          "payload_harm_rate": 0.995,
+          "payload_tie_rate": 0.005,
+          "mean_gamma": 1.0,
+          "spectral_efficiency_factor": 1.0
+        },
+        "fixed_0.50": {
+          "mean_payload_ber": 0.00044,
+          "payload_harm_rate": 0.0975,
+          "payload_tie_rate": 0.9025,
+          "mean_gamma": 0.5,
+          "spectral_efficiency_factor": 1.0
+        },
+        "blind_evm_hard_switch": {
+          "mean_payload_ber": 0.0,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 1.0,
+          "mean_gamma": 0.0,
+          "spectral_efficiency_factor": 1.0
+        },
+        "blind_evm_continuous": {
+          "mean_payload_ber": 0.0,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 1.0,
+          "mean_gamma": 0.011,
+          "spectral_efficiency_factor": 1.0
+        },
+        "blind_evm_guarded_m0.15": {
+          "mean_payload_ber": 0.0,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 1.0,
+          "mean_gamma": 0.0,
+          "spectral_efficiency_factor": 1.0
+        },
+        "pilot_anchored_6.25pct": {
+          "mean_payload_ber": 0.0,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 1.0,
+          "mean_gamma": 0.043,
+          "spectral_efficiency_factor": 0.9375
+        },
+        "pilot_anchored_guarded_m0.15": {
+          "mean_payload_ber": 0.0,
+          "payload_harm_rate": 0.0,
+          "payload_tie_rate": 1.0,
+          "mean_gamma": 0.014,
+          "spectral_efficiency_factor": 0.9375
+        }
+      }
+    }
+  }
+}
